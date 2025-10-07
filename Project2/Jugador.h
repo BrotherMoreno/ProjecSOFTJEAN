@@ -8,11 +8,11 @@ private:
     int nivel;
     int posX;
     int posY;
-    int ancho;
-    int alto;
     bool vivo;
 
 public:
+    int ancho;
+    int alto;
     Jugador(int posX, int posY);
     ~Jugador();
     void mover(int tecla);
@@ -32,6 +32,8 @@ public:
     void setPosY(int y) {
         posY = y;
     }
+    int getAncho() const { return ancho; }
+    int getAlto() const { return alto; }
     void setVida(int v);
     void setNivel(int n);
     void morir();

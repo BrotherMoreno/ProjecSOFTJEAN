@@ -116,7 +116,7 @@ public:
 			}
 			if (jugador2.recolectados == 10) {
 				system("cls");
-				JugarNivel3();
+				JugarNivel1();
 			}
 
 			Sleep(25);
@@ -202,14 +202,22 @@ public:
 
 			// Verificar colisión con materiales
 			for (size_t i = 0; i < materiales.size(); ++i) {
-				if (jugador->getPosX() == materiales[i].first && jugador->getPosY() == materiales[i].second) {
+				int rx = materiales[i].first;
+				int ry = materiales[i].second;
+				int px = jugador->getPosX();
+				int py = jugador->getPosY();
+				int ancho = jugador->ancho; // Asegúrate que 'ancho' y 'alto' sean públicos o usa getters
+				int alto = jugador->alto;
+
+				// Checa si el recurso está dentro del área del jugador
+				if (rx >= px && rx < px + ancho && ry >= py && ry < py + alto) {
 					if (i < 2) {
 						materiaPrimaRecolectada++;
 					}
 					else {
 						arenaRecolectada++;
 					}
-					gotoxy(materiales[i].first, materiales[i].second);
+					gotoxy(rx, ry);
 					std::cout << " ";
 					materiales.erase(materiales.begin() + i);
 					break;
@@ -217,7 +225,7 @@ public:
 			}
 
 			if (materiaPrimaRecolectada + arenaRecolectada == totalMateriales) {
-				break;
+				jugarNivel2();
 			}
 
 			// Mover al jugador
